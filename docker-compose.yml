@@ -1,0 +1,26 @@
+services:
+  chrome:
+    build: .
+    image: google-location-keeper:local
+    container_name: google-location-keeper
+    restart: unless-stopped
+    environment:
+      LATITUDE: "${LATITUDE:-37.3394}"
+      LONGITUDE: "${LONGITUDE:--121.8950}"
+      INTERVAL_MINUTES: "${INTERVAL_MINUTES:-30}"
+    volumes:
+      - profile:/profile
+    shm_size: 512m
+    mem_limit: 1536m
+    pids_limit: 256
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp:rw,nosuid,nodev,mode=1777"]
+    healthcheck:
+      test: ["CMD", "python3", "/control.py", "check"]
+      interval: 10m
+      timeout: 30s
+      start_period: 3m
+      retries: 3
+volumes:
+  profile:
