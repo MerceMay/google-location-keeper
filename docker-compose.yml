@@ -8,11 +8,12 @@ services:
       LATITUDE: "${LATITUDE:-37.3394}"
       LONGITUDE: "${LONGITUDE:--121.8950}"
       INTERVAL_MINUTES: "${INTERVAL_MINUTES:-30}"
+      TIMEZONE: "${TIMEZONE:-}"
     volumes:
       - profile:/profile
     shm_size: 512m
     mem_limit: 1536m
-    pids_limit: 256
+    pids_limit: 512
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
     tmpfs: ["/tmp:rw,nosuid,nodev,mode=1777"]

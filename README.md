@@ -7,10 +7,11 @@ Run it on the VPS or machine whose IP you want Google to treat as local. Route y
 ## How it works
 
 1. `Dockerfile` installs Google Chrome plus Xvfb (virtual display), so Chrome runs headed, which Google trusts more than headless.
-2. A managed Chrome policy force-installs the [Location Guard](https://chromewebstore.google.com/detail/location-guard/hhnhplojcganfmfimkeboiipphklcbih) extension.
-3. `control.py` talks to Chrome over the DevTools protocol (port 19229, bound to 127.0.0.1 inside the container, never published). On start it sets Location Guard to a fixed position (`LATITUDE`/`LONGITUDE`).
-4. Every `INTERVAL_MINUTES` it opens a Google search for a random topic and US state, waits for the page to load, and closes the previous tab.
-5. The Compose healthcheck runs `control.py check`, which confirms the page reports the configured coordinates.
+2. `control.py daemon` talks to Chrome over the DevTools protocol (port 19229, bound to 127.0.0.1 inside the container, never published).
+3. Every `INTERVAL_MINUTES` it opens a new tab with a Google search for a random topic and US state, applies a fixed geolocation (`LATITUDE`/`LONGITUDE`, optional `TIMEZONE`) to that tab with `Emulation.setGeolocationOverride`, waits for the page to load, and closes the previous tab. The DevTools session stays attached because the override ends when it closes.
+4. The Compose healthcheck runs `control.py check`, which asks the current tab for its geolocation and compares it with the configured one.
+
+Chrome 158 refuses DevTools access to extension pages, so this does not use a location extension (an earlier version did, through Location Guard).
 
 ## Usage
 
@@ -34,3 +35,4 @@ Use a place in the same city or state as your IP's geolocation (look it up on an
 - Chrome needs about 1 GB of RAM. A tab crash is retried three times per cycle.
 - Google may still decide your region from other signals (account country, language, payment profile). This tool only keeps the IP and browser location consistent.
 - It needs no Google account and stores no credentials.
+- Chrome leaves stale `Singleton*` lock files in the profile volume. The entrypoint removes them, so the container can be recreated freely.
