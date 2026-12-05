@@ -1,5 +1,6 @@
 #!/bin/sh
 set -eu
+mkdir -p /tmp/.X11-unix && chmod 1777 /tmp/.X11-unix 2>/dev/null || true
 Xvfb :99 -screen 0 1280x800x24 -nolisten tcp &
 sleep 1
 google-chrome-stable --no-sandbox --disable-breakpad --disable-dev-shm-usage \

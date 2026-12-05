@@ -9,6 +9,7 @@ RUN useradd -u 10001 -m browser \
  && install -d -m 755 /etc/opt/chrome/policies/managed \
  && printf '%s\n' '{"ExtensionInstallForcelist":["hhnhplojcganfmfimkeboiipphklcbih;https://clients2.google.com/service/update2/crx"],"BackgroundModeEnabled":false,"MetricsReportingEnabled":false}' \
     > /etc/opt/chrome/policies/managed/location-guard.json
+RUN install -d -o browser -g browser /profile
 COPY control.py /control.py
 COPY entrypoint.sh /entrypoint.sh
 USER browser
