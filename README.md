@@ -1,6 +1,6 @@
 # google-location-keeper
 
-Keeps Google from showing your proxy exit as the wrong country ("IP 送中"). It runs a headed Chrome in Docker, pins its geolocation to a fixed place, and opens a harmless Google search every 30 minutes so Google keeps seeing a consistent location and IP from the same machine.
+Keeps Google from showing your proxy exit as the wrong country. It runs a headed Chrome in Docker, pins its geolocation to a fixed place, and opens a harmless Google search every 30 minutes so Google keeps seeing a consistent location and IP from the same machine.
 
 Run it on the VPS or machine whose IP you want Google to treat as local. Route your own Google traffic out through that IP.
 
