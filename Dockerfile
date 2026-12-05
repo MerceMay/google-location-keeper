@@ -13,4 +13,4 @@ COPY control.py /control.py
 COPY entrypoint.sh /entrypoint.sh
 USER browser
 ENV DISPLAY=:99 HOME=/profile
-ENTRYPOINT ["/entrypoint.sh"]
+ENTRYPOINT ["/bin/sh", "/entrypoint.sh"]
